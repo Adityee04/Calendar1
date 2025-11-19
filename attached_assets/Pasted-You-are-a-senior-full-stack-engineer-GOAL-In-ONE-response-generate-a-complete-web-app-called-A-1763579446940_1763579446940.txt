@@ -1,0 +1,125 @@
+You are a senior full‑stack engineer.
+
+GOAL
+In ONE response, generate a complete web app called APP_NAME that works like Google Calendar (similar features and UX), but with original design and no Google branding or code.
+
+STACK
+- Frontend: HTML, CSS, vanilla JavaScript (ES modules). You may use a lightweight bundler if needed.
+- Backend: Node.js + Express (or similar), REST API.
+- Database: PostgreSQL (or SQLite if simpler).
+- Organize code into clear folders (backend, frontend, db/schema).
+
+REQUIREMENTS (CORE FEATURES)
+Implement these end‑to‑end (UI ↔ API ↔ DB):
+
+1) Auth & Users
+- Email/password signup, login, logout.
+- Basic password reset (token link).
+- User settings: time zone, default view (day/week/month), working hours, 12/24‑hour format.
+
+2) Calendar UI
+- Views: Day, Week, Month.
+- Left mini‑month for navigation.
+- Top bar: app name (APP_NAME), Today button, prev/next arrows, view switcher, user menu.
+- Responsive layout for desktop/tablet.
+
+3) Events
+- CRUD events with:
+  - title, description, location
+  - start/end date & time
+  - all‑day toggle
+  - calendar selection
+  - busy/free, visibility (default/private)
+- Quick add by clicking/dragging on grid.
+- Edit/delete via click (modal or side panel).
+
+4) Recurring Events
+- Recurrence: daily, weekly, monthly; end never / after N / until date.
+- Edit only this event / this & following / all.
+- Store recurrence rule in DB and generate occurrences on the fly.
+
+5) Multiple Calendars
+- Each user has multiple calendars:
+  - name, color, visibility.
+- Sidebar list with checkboxes to show/hide each calendar.
+- Events colored by calendar.
+
+6) Sharing & Guests
+- Share calendars with other users (read‑only or edit).
+- Invite guests to events by email:
+  - track guest status: yes/no/maybe.
+  - invitees see event on their calendar.
+- Simple RSVP UI for guests.
+
+7) Drag & Drop
+- In day/week view:
+  - drag events up/down to change time.
+  - drag bottom edge to change duration.
+- In month view:
+  - drag events to a different day.
+- Persist changes to backend.
+
+8) Reminders & Notifications
+- Per‑event reminders (e.g. 10 min / 30 min / 1h before).
+- Backend job (interval timer) that checks upcoming events.
+- In‑app popup notifications (email can be stubbed as console log).
+
+9) Search & Agenda
+- Search box to find events by title/description/location.
+- Show list of matching events.
+- Simple “Agenda” list of upcoming events.
+
+10) Settings
+- Settings screen to change:
+  - time zone
+  - default view
+  - working hours
+  - 12/24‑hour format
+  - default reminder time
+- Persist settings in DB and apply in UI.
+
+BACKEND
+- REST API routes for auth, calendars, events, sharing, search, settings.
+- Proper DB schema with tables for:
+  - users, user_settings
+  - calendars
+  - events
+  - recurrence_rules
+  - event_guests
+  - calendar_shares
+- Provide migration or SQL schema and (optional) seed data (one demo user + sample events).
+
+FRONTEND
+- Use semantic HTML for layout:
+  - header (top bar), sidebar (calendars + mini month), main (calendar grid).
+- CSS (flexbox/grid) to render day/week time grid and month grid.
+- JS modules for:
+  - state management (current date/view, selected calendars)
+  - rendering views
+  - drag & drop logic
+  - modals/forms
+  - API client (fetch).
+- Use fetch for all API calls.
+
+OUTPUT FORMAT
+In this ONE response, output:
+
+1) Short HOW TO RUN section:
+   - dependencies install
+   - DB setup (schema/migration)
+   - dev run commands for backend and frontend.
+
+2) CODE section:
+   - For each file:
+     - first line: relative path (e.g. `backend/server.js`)
+     - followed by a fenced code block with the full contents.
+   - Include:
+     - backend server + routes/controllers/models/config
+     - database schema/migration + optional seed
+     - frontend HTML, CSS, JS
+     - package.json, simple scripts
+     - .env.example
+
+Do NOT ask questions; pick reasonable defaults.  
+Do NOT use Google logos or copy their CSS; just similar layout and behavior.  
+Use APP_NAME as the product name everywhere.
